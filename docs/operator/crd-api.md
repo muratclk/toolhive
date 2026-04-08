@@ -2229,8 +2229,8 @@ _Appears in:_
 | Field | Description |
 | --- | --- |
 | `Valid` | MCPServerEntryPhaseValid indicates all validations passed and the entry is usable.<br /> |
-| `Pending` | MCPServerEntryPhasePending indicates the entry is waiting for referenced resources.<br /> |
-| `Failed` | MCPServerEntryPhaseFailed indicates a validation error occurred.<br /> |
+| `Pending` | MCPServerEntryPhasePending is the initial state before the first reconciliation.<br /> |
+| `Failed` | MCPServerEntryPhaseFailed indicates one or more referenced resources are missing or invalid.<br /> |
 
 
 #### api.v1alpha1.MCPServerEntrySpec
@@ -2248,7 +2248,7 @@ _Appears in:_
 
 | Field | Description | Default | Validation |
 | --- | --- | --- | --- |
-| `remoteURL` _string_ | RemoteURL is the URL of the remote MCP server.<br />HTTPS is enforced by default; set the annotation<br />toolhive.stacklok.dev/allow-insecure: "true" to allow HTTP for development. |  | Pattern: `^https?://` <br />Required: \{\} <br /> |
+| `remoteURL` _string_ | RemoteURL is the URL of the remote MCP server.<br />Both HTTP and HTTPS schemes are accepted at admission time. |  | Pattern: `^https?://` <br />Required: \{\} <br /> |
 | `transport` _string_ | Transport is the transport method for the remote server (sse or streamable-http).<br />No default is set (unlike MCPRemoteProxy) because MCPServerEntry points at external<br />servers the user doesn't control — requiring explicit transport avoids silent mismatches. |  | Enum: [sse streamable-http] <br />Required: \{\} <br /> |
 | `groupRef` _string_ | GroupRef is the name of the MCPGroup this entry belongs to.<br />Required — every MCPServerEntry must be part of a group for vMCP discovery. |  | MinLength: 1 <br />Required: \{\} <br /> |
 | `externalAuthConfigRef` _[api.v1alpha1.ExternalAuthConfigRef](#apiv1alpha1externalauthconfigref)_ | ExternalAuthConfigRef references a MCPExternalAuthConfig resource for token exchange<br />when connecting to the remote MCP server. The referenced MCPExternalAuthConfig must<br />exist in the same namespace as this MCPServerEntry. |  | Optional: \{\} <br /> |

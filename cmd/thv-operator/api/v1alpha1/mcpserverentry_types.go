@@ -12,8 +12,7 @@ import (
 // server endpoint. Unlike MCPRemoteProxy, it creates no pods, services, or deployments.
 type MCPServerEntrySpec struct {
 	// RemoteURL is the URL of the remote MCP server.
-	// HTTPS is enforced by default; set the annotation
-	// toolhive.stacklok.dev/allow-insecure: "true" to allow HTTP for development.
+	// Both HTTP and HTTPS schemes are accepted at admission time.
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:Pattern=`^https?://`
 	RemoteURL string `json:"remoteURL"`
@@ -74,10 +73,10 @@ const (
 	// MCPServerEntryPhaseValid indicates all validations passed and the entry is usable.
 	MCPServerEntryPhaseValid MCPServerEntryPhase = "Valid"
 
-	// MCPServerEntryPhasePending indicates the entry is waiting for referenced resources.
+	// MCPServerEntryPhasePending is the initial state before the first reconciliation.
 	MCPServerEntryPhasePending MCPServerEntryPhase = "Pending"
 
-	// MCPServerEntryPhaseFailed indicates a validation error occurred.
+	// MCPServerEntryPhaseFailed indicates one or more referenced resources are missing or invalid.
 	MCPServerEntryPhaseFailed MCPServerEntryPhase = "Failed"
 )
 
@@ -138,9 +137,6 @@ const (
 	// ConditionReasonMCPServerEntryCABundleRefNotConfigured indicates no CA bundle ref is set.
 	ConditionReasonMCPServerEntryCABundleRefNotConfigured = "CABundleRefNotConfigured"
 )
-
-// AllowInsecureAnnotation is the annotation key to allow HTTP URLs for development.
-const AllowInsecureAnnotation = "toolhive.stacklok.dev/allow-insecure"
 
 //+kubebuilder:object:root=true
 //+kubebuilder:subresource:status
